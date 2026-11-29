@@ -1,6 +1,6 @@
 import random
 from uno.card import Card
-from uno.constants import DRAW_FOUR_AND_WILDS
+from uno.constants import COLORS, DRAW_FOUR_AND_WILDS, NUMBER_VALUES
 
 
 class Deck:
@@ -9,10 +9,9 @@ class Deck:
         self._build()
 
     def _build(self):
-        colors = ["Red", "Yellow", "Green", "Blue"]
-        values = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "Skip", "Reverse", "Draw Two"]
+        values = NUMBER_VALUES + ["Skip", "Reverse", "Draw Two"]
 
-        for color in colors:
+        for color in COLORS:
             # One 0 card per color (4 total)
             self.cards.append(Card(color, "0"))
             # Two of each 1-9 and action card per color (96 total)
