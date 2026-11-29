@@ -161,7 +161,7 @@ class Game:
                     played_card: Card = self._get_human_selection(current_player)
                 else:
                     played_card = current_player.choose_card(-1)
-                    print(f"{current_player.name} plays: | {played_card} |\n")
+                    print(f"{current_player} plays: | {played_card} |\n")
                     sleep(1)
 
                 self._play_card(played_card)
