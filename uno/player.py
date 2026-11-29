@@ -1,11 +1,13 @@
 from uno.card import Card
+import random
 
 
 class Player:
-    def __init__(self, name) -> None:
+    def __init__(self, name, is_cpu: bool = False) -> None:
         self.name: str = name
         self.hand: list[Card] = []
         self.valid_selections: list[int] = []
+        self.is_cpu: bool = is_cpu
 
     def __repr__(self) -> str:
         return self.name
@@ -36,6 +38,6 @@ class Player:
 
 
 class ComputerPlayer(Player):
-    pass
 
-    # Include: choose_card (picks automatically)
+    def choose_card(self, selection: int = 0) -> Card:
+        return self.hand.pop(random.choice(self.valid_selections))

@@ -90,25 +90,32 @@ class Game:
             self._display_top_card()
 
             if current_player.can_play_on(top_card):
-                current_player.display_hand()
+                if not current_player.is_cpu:
+                    current_player.display_hand()
 
-                # wait and validate player selection
-                valid_selection: bool = False
-                while not valid_selection:
-                    try:
-                        selection: int = int(
-                            input(f"\nSelect a card from your hand using 0-{len(current_player.hand) - 1}: ")
-                        )
-                    except ValueError:
-                        print(f"| Please enter an integer value |")
-                        continue
+                    # wait and validate player selection
+                    valid_selection: bool = False
+                    while not valid_selection:
+                        try:
+                            selection: int = int(
+                                input(f"\nSelect a card from your hand using 0-{len(current_player.hand) - 1}: ")
+                            )
+                        except ValueError:
+                            print(f"| Please enter an integer value |")
+                            continue
 
-                    if selection not in current_player.valid_selections:
-                        print(f"| Make sure you select a playable card |")
-                        continue
+                        if selection not in current_player.valid_selections:
+                            print(f"| Make sure you select a playable card |")
+                            continue
 
-                    self.pile.append(current_player.choose_card(selection))
-                    valid_selection = True
+                        self.pile.append(current_player.choose_card(selection))
+                        valid_selection = True
+                else:
+                    # current player is the bot
+                    bots_card: Card = current_player.choose_card(-1)
+                    print(f"{current_player.name} plays: | {bots_card} |\n")
+                    self.pile.append(bots_card)
+
             else:
                 # skip the players turn if they cannot play
                 print(f"| You have no valid cards to play...drawing card |")
@@ -128,4 +135,3 @@ class Game:
 
 
 # TODO ADD FUNCTIONALITY TO: draw twos, wild draw fours, wilds, reverses, and skips.
-# TODO ADD CPU FUNCTIONALITY

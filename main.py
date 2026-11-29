@@ -3,7 +3,7 @@ from uno.player import ComputerPlayer, Player
 
 
 def main():
-    game = Game([Player("You"), ComputerPlayer("CPU")])
+    game = Game([Player("You"), ComputerPlayer("CPU", is_cpu=True)])
     game.play()
 
 
