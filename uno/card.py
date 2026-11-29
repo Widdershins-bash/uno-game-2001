@@ -4,13 +4,9 @@ class Card:
         self.value = value
 
     def can_play_on(self, other_card):
-        return (
-            self.color == other_card.color
-            or self.value == other_card.value
-            or self.color == "Wild"
-        )
+        return self.color == other_card.color or self.value == other_card.value or self.color == "Wild"
 
-    def __str__(self):
+    def __repr__(self):
         if self.color == "Wild":
             return self.value
         return f"{self.color} {self.value}"
